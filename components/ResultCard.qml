@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Rectangle {
     id: root
@@ -228,13 +229,13 @@ Rectangle {
                 width: parent.width
                 spacing: Theme.spacingS
 
-                DankIcon {
+                DIcon {
                     name: root.expanded ? "expand_more" : "chevron_right"
                     size: 18
                     color: root.accentColor
                 }
 
-                DankIcon {
+                DIcon {
                     name: {
                         switch (root.resultType) {
                             case "JSON": return "data_object"
@@ -259,7 +260,7 @@ Rectangle {
                     Layout.fillWidth: true
                 }
 
-                DankActionButton {
+                DActionButton {
                     id: expandButton
                     visible: root.needsExpand
                     iconName: root.isFullyExpanded ? "compress" : "open_in_full"
@@ -273,7 +274,7 @@ Rectangle {
                     z: 1
                 }
 
-                DankActionButton {
+                DActionButton {
                     id: copyButton
                     iconName: "content_copy"
                     iconColor: hoverHandler.hovered ? root.accentColor : Qt.rgba(root.accentColor.r, root.accentColor.g, root.accentColor.b, 0.5)

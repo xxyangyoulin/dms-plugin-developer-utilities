@@ -7,6 +7,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 import "./components" as Components
 import "utils/converter.js" as Converter
 
@@ -96,7 +97,7 @@ PluginComponent {
     }
 
     horizontalBarPill: Component {
-        DankIcon {
+        DIcon {
             name: "code"
             size: Theme.barIconSize(root.barThickness, -4)
             color: Theme.widgetIconColor
@@ -104,7 +105,7 @@ PluginComponent {
     }
 
     verticalBarPill: Component {
-        DankIcon {
+        DIcon {
             name: "code"
             size: Theme.barIconSize(root.barThickness)
             color: Theme.widgetIconColor
@@ -133,7 +134,7 @@ PluginComponent {
                     anchors.verticalCenter: parent.verticalCenter
                 }
 
-                DankActionButton {
+                DActionButton {
                     iconName: "content_paste"
                     iconColor: Theme.surfaceVariantText
                     iconSize: Theme.iconSize - 4
@@ -145,7 +146,7 @@ PluginComponent {
                     }
                 }
 
-                DankActionButton {
+                DActionButton {
                     iconName: "schedule"
                     iconColor: Theme.surfaceVariantText
                     iconSize: Theme.iconSize - 4
@@ -175,14 +176,14 @@ PluginComponent {
                     }
                 }
 
-                DankActionButton {
+                DActionButton {
                     iconName: "history"
                     iconColor: root.showHistory ? Theme.primary : Theme.surfaceVariantText
                     iconSize: Theme.iconSize - 4
                     onClicked: root.showHistory = !root.showHistory
                 }
 
-                DankActionButton {
+                DActionButton {
                     iconName: "delete"
                     iconColor: Theme.surfaceVariantText
                     iconSize: Theme.iconSize - 4
@@ -194,7 +195,7 @@ PluginComponent {
                     }
                 }
 
-                DankActionButton {
+                DActionButton {
                     iconName: "push_pin"
                     iconColor: popout.isPinned ? Theme.primary : Theme.surfaceVariantText
                     iconSize: Theme.iconSize - 4
@@ -268,7 +269,7 @@ PluginComponent {
                     border.width: inputArea.activeFocus ? 2 : 1
                     border.color: inputArea.text.length > 100000 ? Theme.error : (inputArea.activeFocus ? Theme.primary : Theme.surfaceVariant)
 
-                    DankFlickable {
+                    DFlickable {
                         id: inputFlickable
                         anchors.fill: parent
                         anchors.margins: 1
@@ -350,7 +351,7 @@ PluginComponent {
                     wrapMode: Text.WordWrap
                 }
 
-                DankFlickable {
+                DFlickable {
                     id: resultsFlickable
                     width: parent.width - Theme.spacingS * 2
                     height: Math.min(resultsColumn.implicitHeight, root.popoutHeight - 200)
@@ -423,7 +424,7 @@ PluginComponent {
                                 anchors.centerIn: parent
                                 spacing: Theme.spacingM
 
-                                DankIcon {
+                                DIcon {
                                     name: "transform"
                                     size: 40
                                     color: Theme.surfaceVariant
@@ -442,13 +443,13 @@ PluginComponent {
                                     spacing: Theme.spacingM
                                     anchors.horizontalCenter: parent.horizontalCenter
 
-                                    DankIcon { visible: root.enabledFeatures.enableColor; name: "palette"; size: Theme.fontSizeMedium; color: Theme.surfaceVariantText }
-                                    DankIcon { visible: root.enabledFeatures.enableJson; name: "data_object"; size: Theme.fontSizeMedium; color: Theme.surfaceVariantText }
-                                    DankIcon { visible: root.enabledFeatures.enableJwt; name: "key"; size: Theme.fontSizeMedium; color: Theme.surfaceVariantText }
-                                    DankIcon { visible: root.enabledFeatures.enableTimestamp; name: "schedule"; size: Theme.fontSizeMedium; color: Theme.surfaceVariantText }
-                                    DankIcon { visible: root.enabledFeatures.enableUrl; name: "link"; size: Theme.fontSizeMedium; color: Theme.surfaceVariantText }
-                                    DankIcon { visible: root.enabledFeatures.enableBase64; name: "code"; size: Theme.fontSizeMedium; color: Theme.surfaceVariantText }
-                                    DankIcon { visible: root.enabledFeatures.enableNumber; name: "tag"; size: Theme.fontSizeMedium; color: Theme.surfaceVariantText }
+                                    DIcon { visible: root.enabledFeatures.enableColor; name: "palette"; size: Theme.fontSizeMedium; color: Theme.surfaceVariantText }
+                                    DIcon { visible: root.enabledFeatures.enableJson; name: "data_object"; size: Theme.fontSizeMedium; color: Theme.surfaceVariantText }
+                                    DIcon { visible: root.enabledFeatures.enableJwt; name: "key"; size: Theme.fontSizeMedium; color: Theme.surfaceVariantText }
+                                    DIcon { visible: root.enabledFeatures.enableTimestamp; name: "schedule"; size: Theme.fontSizeMedium; color: Theme.surfaceVariantText }
+                                    DIcon { visible: root.enabledFeatures.enableUrl; name: "link"; size: Theme.fontSizeMedium; color: Theme.surfaceVariantText }
+                                    DIcon { visible: root.enabledFeatures.enableBase64; name: "code"; size: Theme.fontSizeMedium; color: Theme.surfaceVariantText }
+                                    DIcon { visible: root.enabledFeatures.enableNumber; name: "tag"; size: Theme.fontSizeMedium; color: Theme.surfaceVariantText }
                                 }
                             }
                         }
@@ -543,7 +544,7 @@ PluginComponent {
                                 Layout.fillWidth: true
                             }
 
-                            DankActionButton {
+                            DActionButton {
                                 id: clearHistoryButton
                                 enabled: root.history.length > 0
                                 iconName: "delete_sweep"
@@ -561,7 +562,7 @@ PluginComponent {
                             color: Theme.surfaceVariantText
                         }
 
-                        DankFlickable {
+                        DFlickable {
                             width: parent.width
                             height: parent.height - y
                             visible: root.history.length > 0
@@ -606,7 +607,7 @@ PluginComponent {
                                             onClicked: inputArea.text = modelData
                                         }
 
-                                        DankActionButton {
+                                        DActionButton {
                                             id: deleteHistoryButton
                                             anchors.right: parent.right
                                             anchors.rightMargin: Theme.spacingS
